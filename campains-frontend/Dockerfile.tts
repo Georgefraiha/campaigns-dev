@@ -1,0 +1,14 @@
+FROM node:20-bookworm-slim
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV TTS_API_HOST=0.0.0.0
+ENV TTS_API_PORT=8787
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+COPY server ./server
+
+EXPOSE 8787
+CMD ["node", "server/tts-server.mjs"]

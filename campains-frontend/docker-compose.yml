@@ -1,0 +1,28 @@
+services:
+  tts-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.tts
+    container_name: campains-tts-api
+    restart: unless-stopped
+    environment:
+      - TTS_API_HOST=0.0.0.0
+      - TTS_API_PORT=8787
+    expose:
+      - "8787"
+    volumes:
+      - tts_hf_cache:/root/.cache/huggingface
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: campains-web
+    restart: unless-stopped
+    depends_on:
+      - tts-api
+    ports:
+      - "8080:80"
+
+volumes:
+  tts_hf_cache:
